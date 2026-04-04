@@ -17,21 +17,33 @@
 <script setup>
 import { useRouter } from 'vue-router';
 import { onMounted } from 'vue';
-import axios from 'axios';
+// import axios from 'axios';
+import api from '@/ultis/api';
+import { setTokens } from '@/ultis/token';
 const router = useRouter()
+
+// const API_URL = import.meta.env.VITE_BACKEND_URL
 
 onMounted(async () => {
     const urlParams = new URLSearchParams(window.location.search)
     const token = urlParams.get('token')
     // console.log("HEllo")
     try {
-        const { data } = await axios.get('http://localhost:3000/api/auth/me', {
+        // const { data } = await axios.get(`${API_URL}/auth/me`, {
+        //     headers: {
+        //         Authorization: `Bearer ${token}`
+        //     }
+        // })
+        // console.log(api.defaults.headers)
+        const { data } = await api.get('/auth/me', {
             headers: {
                 Authorization: `Bearer ${token}`
             }
         })
-        // console.log(data)
+        // console.log(response)
+        console.log(data)
         localStorage.setItem('user', data.user)
+        setTokens(token, '')
         window.history.replaceState(
             {},
             document.title,

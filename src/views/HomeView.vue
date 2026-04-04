@@ -2,10 +2,12 @@
 import { ref, onMounted, watch } from 'vue'
 import axios from 'axios';
 import { useRouter, useRoute } from 'vue-router';
+import api from '@/ultis/api';
 const email = ref('')
 const password = ref('')
 const token = ref(localStorage.getItem("token") || null)
 const router = useRouter()
+const API_URL = import.meta.env.VITE_BACKEND_URL
 // const route = useRoute()
 
 // watch(() => route.query, async (token) => {
@@ -32,7 +34,13 @@ const router = useRouter()
 
 async function handleEmailLogin() {
   try {
-    const { data } = await axios.post('http://localhost:3000/api/auth/login', {
+    // const { data } = await axios.post(`${API_URL}/auth/login`, {
+    //   email: email.value,
+    //   password: password.value
+    // }, {
+    //   withCredentials: true
+    // })
+    const { data } = await api.post('/auth/login', {
       email: email.value,
       password: password.value
     }, {
@@ -133,7 +141,7 @@ function handleSignUp() {
         <!-- OAuth Buttons -->
         <div class="mt-5 grid grid-cols-2 gap-3">
           <!-- Google -->
-          <a href="http://localhost:3000/api/auth/google"
+          <a :href="`${API_URL}/auth/google`"
             class="flex w-full items-center justify-center gap-2.5 rounded-lg bg-gray-800 px-4 py-2.5 text-sm font-medium text-gray-200 ring-1 ring-inset ring-white/10 hover:bg-gray-700 active:bg-gray-600 transition">
             <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
               <path
